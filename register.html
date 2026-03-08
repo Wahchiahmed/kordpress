@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription - PrintShop</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./style/auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="row g-0">
+            <!-- Left Side - Image/Branding -->
+            <div class="col-lg-6 auth-left">
+                <div class="auth-brand">
+                    <a href="home.html" class="logo">
+                        <i class="fas fa-tshirt"></i> PrintShop
+                    </a>
+                    <h2>Rejoignez PrintShop</h2>
+                    <p>Créez votre compte et commencez votre aventure créative</p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Inscription gratuite et rapide</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Vendez vos designs en ligne</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Commissions attractives pour créateurs</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Register Form -->
+            <div class="col-lg-6 auth-right">
+                <div class="auth-form-container">
+                    <div class="auth-form-header">
+                        <h3>Créer un compte</h3>
+                        <p>Remplissez le formulaire pour vous inscrire</p>
+                    </div>
+
+                    <!-- Alert Messages -->
+                    <div id="alertMessage" class="alert alert-dismissible fade d-none" role="alert">
+                        <span id="alertText"></span>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+
+                    <!-- Social Register Buttons -->
+                    <div class="social-login">
+                        <button type="button" class="btn-social btn-google" id="googleRegisterBtn">
+                            <i class="fab fa-google"></i>
+                            S'inscrire avec Google
+                        </button>
+                    </div>
+
+                    <div class="divider">
+                        <span>ou</span>
+                    </div>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" novalidate action="./php/register.php" method="post">
+                        <!-- Account Type Selection -->
+                        <div class="mb-4">
+                            <label class="form-label">Type de compte</label>
+                            <div class="account-type-selector">
+                                <div class="account-type-option">
+                                    <input type="radio" class="btn-check" name="user_type" id="clientType" value="client" checked>
+                                    <label class="btn btn-outline-primary w-100" for="clientType">
+                                        
+                                        <i class="fas fa-shopping-bag"></i>
+                                        <span>Client</span>
+                                        <small>Acheter des produits</small>
+                                    </label>
+                                </div>
+                                <div class="account-type-option">
+                                    <input type="radio" class="btn-check" name="user_type" id="creatorType" value="creator">
+                                    <label class="btn btn-outline-primary w-100" for="creatorType">
+                                        <i class="fas fa-palette"></i>
+                                        <span>Créateur</span>
+                                        <small>Vendre vos designs</small>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Name Fields -->
+                        <div class="row g-3 mb-3"> <div class="col-md-6">
+        <label for="firstName" class="form-label">Prénom</label>
+        <input type="text" class="form-control" id="firstName" name="first_name" placeholder="Jean" required>
+        <div class="invalid-feedback">Le prénom est requis.</div>
+    </div>
+    <div class="col-md-6">
+        <label for="lastName" class="form-label">Nom</label>
+        <input type="text" class="form-control" id="lastName" name="last_name" placeholder="Dupont" required>
+        <div class="invalid-feedback">Le nom est requis.</div>
+    </div>
+</div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input 
+                                    type="email" 
+                                    class="form-control" 
+                                    id="email" 
+                                    name="email"
+                                    placeholder="votre@email.com" 
+                                    required
+                                >
+                            </div>
+                            <div class="invalid-feedback">
+                                Veuillez entrer un email valide.
+                            </div>
+                        </div>
+
+                        <!-- Phone (Optional) -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Téléphone <small class="text-muted">(optionnel)</small></label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-phone"></i>
+                                </span>
+                                <input 
+                                    type="tel" 
+                                    class="form-control" 
+                                    id="phone" 
+                                    name="phone"
+                                    placeholder="+216 12 345 678"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Password -->
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mot de passe</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="password" 
+                                    name="password"
+                                    placeholder="••••••••" 
+                                    required
+                                    minlength="8"
+                                >
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-bar-fill"></div>
+                                </div>
+                                <small class="strength-text">Minimum 8 caractères</small>
+                            </div>
+                            <div class="invalid-feedback">
+                                Le mot de passe doit contenir au moins 8 caractères.
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password -->
+                        <div class="mb-3">
+                            <label for="confirmPassword" class="form-label">Confirmer le mot de passe</label>
+                            <div class="input-group">
+                                <span class="input-group-text">
+                                    <i class="fas fa-lock"></i>
+                                </span>
+                                <input 
+                                    type="password" 
+                                    class="form-control" 
+                                    id="confirmPassword" 
+                                    name="confirm_password"
+                                    placeholder="••••••••" 
+                                    required
+                                >
+                                <button class="btn btn-outline-secondary toggle-password" type="button">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="invalid-feedback">
+                                Les mots de passe ne correspondent pas.
+                            </div>
+                        </div>
+
+                        <!-- Terms and Conditions -->
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="acceptTerms" name="accept_terms" required>
+                                <label class="form-check-label" for="acceptTerms">
+                                    J'accepte les <a href="#" target="_blank">conditions d'utilisation</a> et la <a href="#" target="_blank">politique de confidentialité</a>
+                                </label>
+                                <div class="invalid-feedback">
+                                    Vous devez accepter les conditions.
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 btn-auth" id="registerBtn">
+                            <span class="btn-text">Créer mon compte</span>
+                            <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                        </button>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p>Vous avez déjà un compte ? <a href="login.html">Se connecter</a></p>
+                    </div>
+
+                    <div class="back-home">
+                        <a href="home.html">
+                            <i class="fas fa-arrow-left"></i> Retour à l'accueil
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Google Sign-In Library -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="./script/register.js"></script>
+</body>
+</html>

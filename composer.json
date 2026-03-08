@@ -1,0 +1,16 @@
+{
+    "name": "ahmed_wahchy/print_on_demand",
+    "autoload": {
+        "psr-4": {
+            "AhmedWahchy\\PrintOnDemand\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "ahmed wahchi"
+        }
+    ],
+    "require": {
+        "phpmailer/phpmailer": "^7.0"
+    }
+}

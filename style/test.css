@@ -1,0 +1,232 @@
+/* ============================================
+   BASE & RESET
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    min-height: 100vh;
+}
+
+/* ============================================
+   AUTH CONTAINER (Correction de l'espacement)
+   ============================================ */
+.auth-container {
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* On utilise Flexbox sur la Row pour s'assurer que les colonnes 
+   font toute la hauteur sur desktop */
+.auth-container .row {
+    min-height: 100vh;
+    margin: 0;
+}
+
+/* ============================================
+   LEFT SIDE - BRANDING
+   ============================================ */
+.auth-left {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-left::before, .auth-left::after {
+    content: '';
+    position: absolute;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+.auth-left::before { width: 500px; height: 500px; top: -250px; left: -250px; }
+.auth-left::after { width: 400px; height: 400px; bottom: -200px; right: -200px; }
+
+.auth-brand { position: relative; z-index: 1; max-width: 500px; }
+.auth-brand .logo {
+    font-size: 36px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.auth-brand h2 { font-size: 42px; font-weight: 700; margin-bottom: 1rem; }
+.auth-brand > p { font-size: 18px; opacity: 0.9; margin-bottom: 3rem; }
+
+.features { display: flex; flex-direction: column; gap: 1.5rem; }
+.feature-item { display: flex; align-items: center; gap: 15px; font-size: 16px; }
+
+/* ============================================
+   RIGHT SIDE - FORM (Correction cruciale ici)
+   ============================================ */
+.auth-right {
+    background: white;
+    display: flex;
+    align-items: center; /* Centre verticalement le formulaire */
+    justify-content: center;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 500px;
+    padding: 1rem; /* Padding réduit pour éviter l'étirement */
+    animation: fadeIn 0.5s ease;
+}
+
+.auth-form-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.auth-form-header h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+/* ============================================
+   COMPOSANTS DU FORMULAIRE
+   ============================================ */
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.btn-social {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: 2px solid #ddd;
+    background: white;
+    transition: all 0.3s;
+}
+
+.btn-social:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1.5rem 0;
+    color: #999;
+}
+.divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #ddd; }
+.divider span { padding: 0 15px; font-size: 14px; }
+
+.form-label { font-weight: 600; font-size: 14px; margin-bottom: 0.4rem; color: #333; }
+
+.form-control {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.input-group-text {
+    background: white;
+    border: 2px solid #e0e0e0;
+    border-right: none;
+    color: #666;
+}
+
+.input-group > .form-control { border-left: none; }
+
+/* ============================================
+   ACCOUNT TYPE SELECTOR
+   ============================================ */
+.account-type-selector {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.account-type-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    cursor: pointer;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.account-type-option input:checked + label {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border-color: #667eea;
+}
+
+/* ============================================
+   PASSWORD STRENGTH
+   ============================================ */
+.password-strength { margin: 8px 0; }
+.strength-bar { height: 4px; background: #e0e0e0; border-radius: 2px; margin-bottom: 5px; }
+.strength-bar-fill { height: 100%; width: 0%; transition: width 0.3s; }
+.strength-bar-fill.weak { background: #ff4757; width: 33%; }
+.strength-bar-fill.medium { background: #ffa502; width: 66%; }
+.strength-bar-fill.strong { background: #2ecc71; width: 100%; }
+
+/* ============================================
+   BUTTONS & FOOTER
+   ============================================ */
+.btn-auth {
+    padding: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    color: white;
+    transition: all 0.3s;
+}
+
+.btn-auth:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4); }
+
+.auth-footer {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.back-home { text-align: center; margin-top: 1rem; }
+.back-home a { color: #999; text-decoration: none; font-size: 13px; }
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 991px) {
+    .auth-left { display: none; }
+    .auth-container .row { height: auto; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.invalid-feedback { font-size: 12px; color: #dc3545; }

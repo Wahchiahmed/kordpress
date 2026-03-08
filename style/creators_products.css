@@ -1,0 +1,283 @@
+/* ============================================
+   PRODUCTS PAGE - STYLES
+   ============================================ */
+
+.product-thumb {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #e9ecef;
+}
+
+/* ============================================
+   TABLE IMPROVEMENTS
+   ============================================ */
+.table {
+    font-size: 14px;
+}
+
+.table thead th {
+    background: #f8f9fa;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #666;
+    border-bottom: 2px solid #dee2e6;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+.table tbody td {
+    vertical-align: middle;
+    padding: 12px;
+}
+
+.table tbody tr {
+    transition: all 0.3s;
+}
+
+.table tbody tr:hover {
+    background: #f8f9fa;
+    transform: scale(1.01);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* ============================================
+   BADGES
+   ============================================ */
+.badge {
+    padding: 6px 12px;
+    font-weight: 600;
+    font-size: 11px;
+    border-radius: 6px;
+}
+
+.badge.bg-light {
+    border: 1px solid #dee2e6;
+}
+
+/* ============================================
+   BUTTON GROUPS
+   ============================================ */
+.btn-group-sm .btn {
+    padding: 6px 10px;
+    font-size: 13px;
+}
+
+.btn-outline-primary:hover {
+    background: #667eea;
+    border-color: #667eea;
+}
+
+.btn-outline-info:hover {
+    background: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-outline-danger:hover {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+/* ============================================
+   FILTERS CARD
+   ============================================ */
+.card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 13px;
+    color: #495057;
+    margin-bottom: 8px;
+}
+
+.form-control,
+.form-select {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.15);
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+.text-center.py-5 {
+    padding: 60px 20px !important;
+}
+
+.text-center.py-5 i {
+    opacity: 0.3;
+}
+
+/* ============================================
+   ALERTS
+   ============================================ */
+.alert {
+    border: none;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.alert-success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.alert i {
+    font-size: 18px;
+}
+
+/* ============================================
+   STATISTICS IN TABLE
+   ============================================ */
+.table tbody td i {
+    font-size: 14px;
+}
+
+.table tbody td .text-primary {
+    color: #667eea !important;
+}
+
+.table tbody td .text-success {
+    color: #2ecc71 !important;
+}
+
+/* ============================================
+   PRODUCT INFO
+   ============================================ */
+.fw-bold {
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.text-muted {
+    font-size: 12px;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1200px) {
+    .table {
+        font-size: 13px;
+    }
+    
+    .product-thumb {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+@media (max-width: 991px) {
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .table {
+        min-width: 1000px;
+    }
+}
+
+@media (max-width: 768px) {
+    .top-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .top-bar-actions {
+        width: 100%;
+    }
+    
+    .top-bar-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   LOADING SPINNER (pour futures fonctionnalités)
+   ============================================ */
+.spinner-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.spinner-overlay .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    border-width: 4px;
+}
+
+/* ============================================
+   TOOLTIPS
+   ============================================ */
+[title] {
+    cursor: help;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card,
+.alert {
+    animation: fadeIn 0.5s ease;
+}
+
+/* ============================================
+   STATUS INDICATORS
+   ============================================ */
+.badge.bg-success {
+    background: #2ecc71 !important;
+}
+
+.badge.bg-warning {
+    background: #f39c12 !important;
+    color: white !important;
+}
+
+.badge.bg-secondary {
+    background: #95a5a6 !important;
+}
+
+/* ============================================
+   ACTION BUTTONS HOVER EFFECTS
+   ============================================ */
+.btn-group .btn {
+    transition: all 0.3s;
+}
+
+.btn-group .btn:hover {
+    transform: scale(1.1);
+    z-index: 2;
+}

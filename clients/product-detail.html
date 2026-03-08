@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - Printful</title>
+    <link rel="stylesheet" href="../style/product-detail.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-print"></i>
+                    <span>Printful</span>
+                </div>
+                <nav class="nav">
+                    <a href="home.html">Home</a>
+                    <a href="client-marketplace.html">Products</a>
+                    <a href="favorites.html">
+                        <i class="fas fa-heart"></i> Favorites
+                        <span class="badge" id="favoritesCount">0</span>
+                    </a>
+                    <a href="cart.html">
+                        <i class="fas fa-shopping-cart"></i> Cart
+                        <span class="badge" id="cartCount">0</span>
+                    </a>
+                </nav>
+                <div class="user-menu">
+                    <button class="user-btn" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">Guest</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb">
+        <div class="container">
+            <a href="home.html"><i class="fas fa-home"></i> Home</a>
+            <i class="fas fa-chevron-right"></i>
+            <a href="client-marketplace.html">Products</a>
+            <i class="fas fa-chevron-right"></i>
+            <span id="productBreadcrumb">Product Details</span>
+        </div>
+    </section>
+
+    <!-- Main Product Section -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Loading State -->
+            <div class="loading-state" id="loadingState">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading product details...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-state" id="errorState" style="display: none;">
+                <i class="fas fa-exclamation-circle"></i>
+                <h3>Product Not Found</h3>
+                <p>Sorry, the product you're looking for doesn't exist or has been removed.</p>
+                <a href="client-marketplace.html" class="btn-primary">
+                    <i class="fas fa-arrow-left"></i> Back to Products
+                </a>
+            </div>
+
+            <!-- Product Details Section -->
+            <div class="product-detail-container" id="productDetailContainer" style="display: none;">
+                <!-- Product Images Gallery -->
+                <div class="product-gallery">
+                    <div class="main-image-wrapper">
+                        <img src="" alt="Product" class="main-image" id="mainImage">
+                        <button class="favorite-btn" id="favoriteBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    <div class="thumbnail-gallery" id="thumbnailGallery">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-info">
+                    <!-- Product Title & Creator -->
+                    <div class="product-header">
+                        <h1 class="product-title" id="productTitle">Loading...</h1>
+                        <div class="product-meta">
+                            <span class="product-status" id="productStatus">
+                                <i class="fas fa-check-circle"></i> In Stock
+                            </span>
+                            <span class="product-sku" id="productSku">SKU: N/A</span>
+                        </div>
+                    </div>
+
+                    <!-- Creator Info -->
+                    <div class="creator-card" id="creatorCard">
+                        <div class="creator-avatar">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <div class="creator-details">
+                            <h3 id="storeName">Store Name</h3>
+                            <p id="creatorName">by Creator</p>
+                        </div>
+                        <a href="#" class="btn-outline" id="viewStoreBtn">
+                            View Store
+                        </a>
+                    </div>
+
+                    <!-- Price Section -->
+                    <div class="price-section">
+                        <div class="current-price" id="currentPrice">$0.00</div>
+                        <div class="original-price" id="originalPrice" style="display: none;">$0.00</div>
+                        <div class="discount-badge" id="discountBadge" style="display: none;">
+                            Save <span id="discountAmount">0%</span>
+                        </div>
+                    </div>
+
+                    <!-- Product Description -->
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="productDescription">Loading description...</p>
+                    </div>
+
+                    <!-- Variant Selection -->
+                    <div class="variant-selection" id="variantSection">
+                        <!-- Size Selection -->
+                        <div class="variant-group" id="sizeGroup" style="display: none;">
+                            <h4>Select Size</h4>
+                            <div class="size-options" id="sizeOptions">
+                                <!-- Size buttons will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Color Selection -->
+                        <div class="variant-group" id="colorGroup" style="display: none;">
+                            <h4>Select Color</h4>
+                            <div class="color-options" id="colorOptions">
+                                <!-- Color buttons will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quantity & Stock -->
+                    <div class="quantity-section">
+                        <div class="quantity-selector">
+                            <label>Quantity</label>
+                            <div class="quantity-controls">
+                                <button class="qty-btn" id="decreaseQty">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                                <input type="number" id="quantityInput" value="1" min="1" max="100" readonly>
+                                <button class="qty-btn" id="increaseQty">
+                                    <i class="fas fa-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="stock-info" id="stockInfo">
+                            <i class="fas fa-box"></i>
+                            <span id="stockText">Stock available</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="action-buttons">
+                        <button class="btn-primary btn-large" id="addToCartBtn">
+                            <i class="fas fa-shopping-cart"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn-secondary btn-large" id="buyNowBtn">
+                            <i class="fas fa-bolt"></i>
+                            Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Product Statistics -->
+                    <div class="product-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <div>
+                                <span class="stat-value" id="viewCount">0</span>
+                                <span class="stat-label">Views</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-shopping-bag"></i>
+                            <div>
+                                <span class="stat-value" id="salesCount">0</span>
+                                <span class="stat-label">Sold</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-star"></i>
+                            <div>
+                                <span class="stat-value">4.5</span>
+                                <span class="stat-label">Rating</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="additional-info">
+                        <div class="info-item">
+                            <i class="fas fa-truck"></i>
+                            <div>
+                                <h5>Free Shipping</h5>
+                                <p>On orders over $50</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-undo"></i>
+                            <div>
+                                <h5>Easy Returns</h5>
+                                <p>30-day return policy</p>
+                            </div>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <div>
+                                <h5>Secure Payment</h5>
+                                <p>100% secure transactions</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products Section -->
+            <section class="related-products" id="relatedProductsSection" style="display: none;">
+                <h2>You May Also Like</h2>
+                <div class="related-products-grid" id="relatedProductsGrid">
+                    <!-- Related products will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Printful</h3>
+                    <p>Discover unique designs from talented creators worldwide</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>For Creators</h4>
+                    <ul>
+                        <li><a href="dashboard_creator.html">Dashboard</a></li>
+                        <li><a href="#">Become a Creator</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Printful. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script src="../script/product-detail.js"></script>
+</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Éditeur de Design - PrintShop</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fabric.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.0/fabric.min.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../style/design-editor.css">
+        <link rel="stylesheet" href="../style/dashboard_creator.css">
+
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard_creator.php" class="logo">
+                <i class="fas fa-palette"></i>
+                <span>PrintShop</span>
+            </a>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">
+                C
+            </div>
+            <div class="user-info">
+                <div class="user-name">Créateur</div>
+                <div class="user-role">Designer</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="dashboard_creator.php" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="./products.php" class="nav-item">
+                <i class="fas fa-box"></i>
+                <span>Mes Produits</span>
+            </a>
+            <a href="design-editor.html" class="nav-item active">
+                <i class="fas fa-paint-brush"></i>
+                <span>Éditeur de Design</span>
+            </a>
+            <a href="creators/orders.php" class="nav-item">
+                <i class="fas fa-shopping-cart"></i>
+                <span>Commandes</span>
+            </a>
+            <a href="creators/earnings.php" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Revenus</span>
+            </a>
+            <a href="creators/analytics.php" class="nav-item">
+                <i class="fas fa-chart-line"></i>
+                <span>Statistiques</span>
+            </a>
+            <a href="creators/settings.php" class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Paramètres</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Voir la Boutique</span>
+            </a>
+            <a href="./../api/logout.php" class="nav-item text-danger">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="page-title">
+                <h1>Éditeur de Design</h1>
+                <p>Créez et personnalisez vos designs de produits</p>
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn btn-outline-secondary" id="clearBtn">
+                    <i class="fas fa-redo"></i> Réinitialiser
+                </button>
+                <button class="btn btn-primary" id="saveBtn">
+                    <i class="fas fa-save"></i> Sauvegarder Design
+                </button>
+            </div>
+        </div>
+
+        <!-- Editor Section -->
+        <div class="row g-4">
+            <!-- Left Toolbar Card -->
+            <div class="col-lg-3">
+                <div class="card toolbar-card">
+                    <div class="card-header">
+                        <h5 class="card-title">
+                            <i class="fas fa-tools"></i> Outils
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Product Selection -->
+                        <div class="tool-section">
+                            <h6 class="tool-section-title">Type de Produit</h6>
+                            <select class="form-select" id="productSelect">
+                                <option value="tshirt">👕 T-Shirt</option>
+                                <option value="hoodie">🧥 Sweat à Capuche</option>
+                                <option value="mug">☕ Mug</option>
+                                <option value="bag">👜 Tote Bag</option>
+                                <option value="poster">🖼️ Poster</option>
+                                <option value="phone">📱 Coque Téléphone</option>
+                            </select>
+                        </div>
+
+                        <!-- Templates -->
+                        <div class="tool-section">
+                            <h6 class="tool-section-title">Modèles Prédéfinis</h6>
+                            <div class="template-grid">
+                                <div class="template-item" data-template="minimal">
+                                    <div class="template-preview">A</div>
+                                    <span>Minimal</span>
+                                </div>
+                                <div class="template-item" data-template="vintage">
+                                    <div class="template-preview">V</div>
+                                    <span>Vintage</span>
+                                </div>
+                                <div class="template-item" data-template="modern">
+                                    <div class="template-preview">M</div>
+                                    <span>Moderne</span>
+                                </div>
+                                <div class="template-item" data-template="blank">
+                                    <div class="template-preview">+</div>
+                                    <span>Vide</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Add Elements -->
+                        <div class="tool-section">
+                            <h6 class="tool-section-title">Ajouter des Éléments</h6>
+                            <button class="tool-btn" id="addTextBtn">
+                                <i class="fas fa-font"></i>
+                                <span>Texte</span>
+                            </button>
+                            <button class="tool-btn" id="uploadImageBtn">
+                                <i class="fas fa-image"></i>
+                                <span>Image</span>
+                            </button>
+                            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                            <button class="tool-btn" id="addShapesBtn">
+                                <i class="fas fa-shapes"></i>
+                                <span>Formes</span>
+                            </button>
+                            <button class="tool-btn" id="addIconBtn">
+                                <i class="fas fa-icons"></i>
+                                <span>Icônes</span>
+                            </button>
+                        </div>
+
+                        <!-- Shapes Submenu (Hidden by default) -->
+                        <div class="tool-section submenu" id="shapesSubmenu" style="display: none;">
+                            <h6 class="tool-section-title">
+                                <button class="back-btn" id="backToMain">
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                                Formes
+                            </h6>
+                            <button class="tool-btn" id="addRectBtn">
+                                <i class="fas fa-square"></i>
+                                <span>Rectangle</span>
+                            </button>
+                            <button class="tool-btn" id="addCircleBtn">
+                                <i class="fas fa-circle"></i>
+                                <span>Cercle</span>
+                            </button>
+                            <button class="tool-btn" id="addTriangleBtn">
+                                <i class="fas fa-play"></i>
+                                <span>Triangle</span>
+                            </button>
+                            <button class="tool-btn" id="addStarBtn">
+                                <i class="fas fa-star"></i>
+                                <span>Étoile</span>
+                            </button>
+                        </div>
+
+                        <!-- Layers Panel -->
+                        <div class="tool-section">
+                            <h6 class="tool-section-title">Calques</h6>
+                            <div class="layers-list" id="layersList">
+                                <div class="empty-layers">
+                                    <i class="fas fa-layer-group"></i>
+                                    <p>Aucun calque</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Colors -->
+                        <div class="tool-section">
+                            <h6 class="tool-section-title">Couleurs</h6>
+                            <div class="color-palette">
+                                <div class="color-swatch" data-color="#000000" style="background: #000000;"></div>
+                                <div class="color-swatch" data-color="#FFFFFF" style="background: #FFFFFF; border: 1px solid #ddd;"></div>
+                                <div class="color-swatch" data-color="#667eea" style="background: #667eea;"></div>
+                                <div class="color-swatch" data-color="#f5576c" style="background: #f5576c;"></div>
+                                <div class="color-swatch" data-color="#4ecdc4" style="background: #4ecdc4;"></div>
+                                <div class="color-swatch" data-color="#feca57" style="background: #feca57;"></div>
+                                <div class="color-swatch" data-color="#ff6b6b" style="background: #ff6b6b;"></div>
+                                <div class="color-swatch" data-color="#48dbfb" style="background: #48dbfb;"></div>
+                            </div>
+                            <div class="color-picker-group mt-2">
+                                <label class="color-label">Personnalisée</label>
+                                <input type="color" class="form-control form-control-color" id="objColor" value="#667eea">
+                            </div>
+                            <div class="color-picker-group mt-2">
+                                <label class="color-label">Arrière-plan Canvas</label>
+                                <input type="color" class="form-control form-control-color" id="bgColor" value="#ffffff">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Card -->
+            <div class="col-lg-6">
+                <div class="card canvas-card">
+                    <div class="card-header">
+                        <h5 class="card-title">
+                            <span id="productType">👕 T-Shirt</span>
+                        </h5>
+                        <div class="card-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="front">
+                                    <i class="fas fa-user"></i> Face
+                                </button>
+                                <button class="view-btn" data-view="back">
+                                    <i class="fas fa-user-alt"></i> Dos
+                                </button>
+                            </div>
+                            <span class="badge bg-success">En édition</span>
+                        </div>
+                    </div>
+                    <div class="card-body canvas-body">
+                        <div class="product-mockup-container">
+                            <!-- Product Mockup Background -->
+                            <div class="product-mockup" id="productMockup">
+                                <img src="" alt="Product" id="mockupImage" class="mockup-image">
+                                <!-- Canvas overlay on the product -->
+                                <div class="canvas-wrapper" id="canvasWrapper">
+                                    <canvas id="canvas"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Zoom Controls -->
+                        <div class="canvas-controls">
+                            <button class="control-btn" id="zoomIn" title="Zoom avant">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                            <button class="control-btn" id="zoomOut" title="Zoom arrière">
+                                <i class="fas fa-search-minus"></i>
+                            </button>
+                            <button class="control-btn" id="resetZoom" title="Réinitialiser zoom">
+                                <i class="fas fa-compress"></i>
+                            </button>
+                            <button class="control-btn" id="gridToggle" title="Afficher/masquer la grille">
+                                <i class="fas fa-th"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Controls Card -->
+            <div class="col-lg-3">
+                <div class="card controls-card">
+                    <div class="card-header">
+                        <h5 class="card-title">
+                            <i class="fas fa-sliders-h"></i> Propriétés
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Font Controls -->
+                        <div class="control-section">
+                            <label class="control-label">Police</label>
+                            <select class="form-select form-select-sm" id="fontFamily">
+                                <option value="Arial">Arial</option>
+                                <option value="Helvetica">Helvetica</option>
+                                <option value="Impact">Impact</option>
+                                <option value="'Bebas Neue'">Bebas Neue</option>
+                                <option value="'Playfair Display'">Playfair Display</option>
+                                <option value="'Roboto'">Roboto</option>
+                                <option value="'Montserrat'">Montserrat</option>
+                                <option value="'Oswald'">Oswald</option>
+                                <option value="Comic Sans MS">Comic Sans</option>
+                                <option value="Courier New">Courier New</option>
+                                <option value="Georgia">Georgia</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                                <option value="Verdana">Verdana</option>
+                            </select>
+                        </div>
+
+                        <!-- Font Size -->
+                        <div class="control-section">
+                            <label class="control-label">
+                                Taille: <span id="fontSizeValue" class="value-display">30</span>px
+                            </label>
+                            <input type="range" class="form-range" id="fontSize" min="10" max="150" value="30">
+                        </div>
+
+                        <!-- Text Style -->
+                        <div class="control-section">
+                            <label class="control-label">Style de Texte</label>
+                            <div class="btn-group-grid">
+                                <button class="style-btn" id="boldBtn" title="Gras">
+                                    <i class="fas fa-bold"></i>
+                                </button>
+                                <button class="style-btn" id="italicBtn" title="Italique">
+                                    <i class="fas fa-italic"></i>
+                                </button>
+                                <button class="style-btn" id="underlineBtn" title="Souligné">
+                                    <i class="fas fa-underline"></i>
+                                </button>
+                                <button class="style-btn" id="strikeBtn" title="Barré">
+                                    <i class="fas fa-strikethrough"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Text Alignment -->
+                        <div class="control-section">
+                            <label class="control-label">Alignement</label>
+                            <div class="btn-group w-100" role="group">
+                                <button class="btn btn-sm btn-outline-secondary" id="alignLeft" title="Gauche">
+                                    <i class="fas fa-align-left"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="alignCenter" title="Centre">
+                                    <i class="fas fa-align-center"></i>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="alignRight" title="Droite">
+                                    <i class="fas fa-align-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Opacity -->
+                        <div class="control-section">
+                            <label class="control-label">
+                                Opacité: <span id="opacityValue" class="value-display">100</span>%
+                            </label>
+                            <input type="range" class="form-range" id="opacity" min="0" max="100" value="100">
+                        </div>
+
+                        <!-- Shadow Effect -->
+                        <div class="control-section">
+                            <label class="control-label">Ombre</label>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-secondary flex-fill" id="addShadow">
+                                    <i class="fas fa-plus"></i> Ajouter
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary flex-fill" id="removeShadow">
+                                    <i class="fas fa-minus"></i> Retirer
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Layer Controls -->
+                        <div class="control-section">
+                            <label class="control-label">Position</label>
+                            <div class="position-grid">
+                                <button class="position-btn" id="bringToFrontBtn" title="Premier plan">
+                                    <i class="fas fa-arrow-up"></i>
+                                </button>
+                                <button class="position-btn" id="sendToBackBtn" title="Arrière plan">
+                                    <i class="fas fa-arrow-down"></i>
+                                </button>
+                                <button class="position-btn" id="duplicateBtn" title="Dupliquer">
+                                    <i class="fas fa-copy"></i>
+                                </button>
+                                <button class="position-btn" id="flipHBtn" title="Retourner H">
+                                    <i class="fas fa-arrows-alt-h"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Lock/Unlock -->
+                        <div class="control-section">
+                            <button class="btn btn-sm btn-outline-secondary w-100" id="lockBtn">
+                                <i class="fas fa-lock-open"></i> Verrouiller
+                            </button>
+                        </div>
+
+                        <!-- Delete Button -->
+                        <div class="control-section">
+                            <button class="btn btn-danger btn-sm w-100" id="deleteBtn">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="../script/design-editor.js"></script>
+</body>
+</html>
